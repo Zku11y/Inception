@@ -1,0 +1,55 @@
+services:
+  nginx:
+    build: requirements/nginx
+    image: nginx:0.1
+    container_name: nginx
+    ports:
+      - "443:443"
+    volumes:
+      - wordpress:/var/www/html:ro
+    depends_on:
+      - wordpress
+      - mariadb
+    networks:
+      - inception_network
+    restart: always
+    pull_policy: build
+
+  wordpress:
+    build: requirements/wordpress
+    image: wordpress:0.1
+    container_name: wordpress
+    volumes:
+      - wordpress:/var/www/html
+    networks:
+      - inception_network
+    restart: always
+    pull_policy: build
+    expose:
+      - 9000
+
+  mariadb:
+    build: requirements/mariadb
+    image: mariadb:0.1
+    container_name: mariadb
+    volumes:
+      - db:/var/lib/mysql
+    networks:
+      - inception_network
+    env_file:
+      - .env
+    restart: always
+    pull_policy: build
+    expose:
+      - 3306
+    
+volumes:
+  wordpress:
+  db:
+
+networks:
+  inception_network:
+    driver: bridge
+
+secrets:
+  db_user
