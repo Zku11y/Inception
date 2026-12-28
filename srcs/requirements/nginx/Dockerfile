@@ -5,10 +5,10 @@ RUN apt-get update \
     && rm -fr /var/lib/apt/lists/*
 
 
-COPY conf/tmp_nginx.conf /etc/nginx/nginx.conf
+COPY conf/nginx.conf /etc/nginx/nginx.conf
 
-COPY tools/start.sh /start.sh
+COPY --chmod=755 tools/start.sh /usr/local/bin
 
 EXPOSE 443
 
-ENTRYPOINT ["/bin/sh", "/start.sh"]
+ENTRYPOINT ["/usr/local/bin/start.sh"]

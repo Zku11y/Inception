@@ -1,3 +1,4 @@
+#!/bin/sh
 set -eu
 
 mkdir -p /run/mysqld
@@ -19,8 +20,8 @@ if [ ! -d "/var/lib/mysql/$MARIADB_DATABASE" ]; then
         mariadb-install-db --user=mysql --datadir=/var/lib/mysql --skip-test-db
     fi
 
-    export MARIADB_USER_PASSWORD=$(cat '/run/secrets/mariadb_user_password')
-    export MARIADB_ROOT_PASSWORD=$(cat '/run/secrets/mariadb_root_password')
+    MARIADB_USER_PASSWORD=$(cat '/run/secrets/mariadb_user_password')
+    MARIADB_ROOT_PASSWORD=$(cat '/run/secrets/mariadb_root_password')
 
     mariadbd --user=mysql --bootstrap <<EOF
 FLUSH PRIVILEGES;
@@ -33,4 +34,4 @@ EOF
 
 fi
 
-exec mariadbd
+exec mariadbd --user=mysql
