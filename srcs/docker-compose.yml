@@ -29,6 +29,8 @@ services:
     depends_on:
       mariadb:
         condition: service_healthy
+      redis:
+        condition: service_healthy
     build: requirements/wordpress
     image: wordpress:0.1
     container_name: wordpress
@@ -69,7 +71,19 @@ services:
       - .env
     restart: always
     pull_policy: build
-
+  redis:
+    build: requirements/bonus/redis
+    image: redis:0.1
+    container_name: redis
+    pull_policy: build
+    networks:
+      - inception_network
+    restart: always
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10       
 
 volumes:
   db:

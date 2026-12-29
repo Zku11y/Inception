@@ -12,6 +12,9 @@ if [ ! -f wp-config.php ]; then
         --dbuser="$MARIADB_USER" \
         --dbpass="$DB_PASSWORD" \
         --dbhost=mariadb
+    wp config set WP_REDIS_HOST redis --allow-root
+    wp config set WP_REDIS_PORT 6379 --allow-root
+    wp config set WP_CACHE true --allow-root
 fi
 
 if ! wp core is-installed --allow-root; then
@@ -29,6 +32,13 @@ if ! wp user get "$WP_USER" --allow-root >/dev/null 2>&1; then
         --role=author \
         --user_pass="$USER_PASSWORD"
 fi
+
+
+if ! wp plugin is-installed redis-cache --allow-root; then
+    wp plugin install redis-cache --activate --allow-root
+fi
+
+wp redis enable --allow-root
 
 chown -R www-data:www-data /var/www/html
 
