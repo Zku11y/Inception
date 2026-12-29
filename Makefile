@@ -1,0 +1,52 @@
+COMPOSE  = docker compose -f srcs/docker-compose.yml
+DATA_DIR = /home/skully/projects/inception/volumes
+MARIADB_VOLUME= $(DATA_DIR)/tmp_mariadb
+WORDPRESS_VOLUME= $(DATA_DIR)/tmp_wordpress
+
+GREEN  = \033[1;32m
+YELLOW = \033[1;33m
+BLUE   = \033[1;34m
+RED    = \033[1;31m
+RESET  = \033[0m
+
+all: up
+
+$(MARIADB_VOLUME) $(WORDPRESS_VOLUME):
+	@printf "$(YELLOW)Making volume directories$(RESET)\n"
+	@mkdir -p $@
+
+up: $(MARIADB_VOLUME) $(WORDPRESS_VOLUME)
+	@printf "$(BLUE)Running Docker Compose up$(RESET)\n"
+	@$(COMPOSE) up -d
+
+down:
+	@printf "$(RED)Running Docker Compose down$(RESET)\n"
+	@$(COMPOSE) down
+
+stop:
+	@printf "$(RED)Running Docker Compose stop$(RESET)\n"
+	@$(COMPOSE) stop
+
+start:
+	@printf "$(GREEN)Running Docker Compose start$(RESET)\n"
+	@$(COMPOSE) start
+
+logs:
+	@printf "$(YELLOW)Displaying Docker Compose logs$(RESET)\n"
+	@$(COMPOSE) logs -f
+
+ps:
+	@printf "$(YELLOW)Running Docker Compose ps$(RESET)\n"
+	@$(COMPOSE) ps -a
+
+clean:
+	@printf "$(YELLOW)Cleaning images$(RESET)\n"
+	@$(COMPOSE) down -v --rmi all
+
+fclean: clean
+	@printf "$(RED)Cleaning named volumes$(RESET)\n"
+	@sudo rm -rf $(MARIADB_VOLUME) $(WORDPRESS_VOLUME)
+
+re: fclean up
+
+.PHONY: all up down stop start logs ps clean fclean re
