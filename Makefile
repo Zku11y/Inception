@@ -6,8 +6,18 @@ WORDPRESS_VOLUME= $(DATA_DIR)/tmp_wordpress
 GREEN  = \033[1;32m
 YELLOW = \033[1;33m
 BLUE   = \033[1;34m
+U_BLUE = \033[1;4;34m
 RED    = \033[1;31m
 RESET  = \033[0m
+INTRO  = ╔════════════════════════════════════════╗\n\
+║               $(U_BLUE)Inception$(RESET)                ║\n\
+		 ║                                        ║\n\
+		 ║ $(YELLOW)Wordpress:$(RESET) $(GREEN)https://mdakni.42.fr$(RESET)        ║\n\
+		 ║ $(YELLOW)Adminer  :$(RESET) $(GREEN)http://mdakni.42.fr:8080$(RESET)    ║\n\
+		 ║ $(YELLOW)Portainer:$(RESET) $(GREEN)https://mdakni.42.fr:9443$(RESET)   ║\n\
+		 ║ $(YELLOW)Website  :$(RESET) $(GREEN)https://mdakni.42.fr:3901$(RESET)   ║\n\
+		 ║                                        ║\n\
+		 ╚════════════════════════════════════════╝\n
 
 all: up
 
@@ -15,9 +25,12 @@ $(MARIADB_VOLUME) $(WORDPRESS_VOLUME):
 	@printf "$(YELLOW)Making volume directories$(RESET)\n"
 	@mkdir -p $@
 
+
 up: $(MARIADB_VOLUME) $(WORDPRESS_VOLUME)
 	@printf "$(BLUE)Running Docker Compose up$(RESET)\n"
 	@$(COMPOSE) up -d
+	@printf " $(INTRO)"	
+	
 
 down:
 	@printf "$(RED)Running Docker Compose down$(RESET)\n"
@@ -34,6 +47,9 @@ start:
 logs:
 	@printf "$(YELLOW)Displaying Docker Compose logs$(RESET)\n"
 	@$(COMPOSE) logs -f
+
+helper:
+	@printf " $(INTRO)"
 
 ps:
 	@printf "$(YELLOW)Running Docker Compose ps$(RESET)\n"
