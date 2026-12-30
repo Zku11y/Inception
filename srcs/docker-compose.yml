@@ -132,6 +132,16 @@ services:
     restart: always
     secrets:
       - portainer_password 
+  website:
+    build: requirements/bonus/website
+    image: website:0.1
+    container_name: website
+    pull_policy: build
+    networks:
+      - inception_network
+    ports:
+      - "3901:80"
+    restart: always    
     
 volumes:
   db:
