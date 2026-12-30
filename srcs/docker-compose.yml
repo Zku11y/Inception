@@ -84,7 +84,55 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10       
-
+  ftp:
+    build: requirements/bonus/ftp
+    image: ftp:0.1
+    container_name: ftp
+    pull_policy: build
+    networks:
+      - inception_network
+    restart: always
+    depends_on:
+      wordpress:
+        condition: service_healthy 
+    volumes:
+      - wordpress:/var/www/html
+    ports:
+      - "21:21"
+      - "61620-61630:61620-61630"
+    env_file:
+      - .env
+    secrets:
+      - ftp_password
+  adminer:
+    build: requirements/bonus/adminer
+    image: adminer:0.1
+    container_name: adminer
+    pull_policy: build
+    networks:
+      - inception_network
+    ports:
+      - "8080:8080"
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    restart: always
+  portainer:
+    build: requirements/bonus/portainer
+    image: portainer:0.1
+    container_name: portainer
+    pull_policy: build
+    networks:
+      - inception_network
+    ports:
+      - "9443:9443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer:/data
+    restart: always
+    secrets:
+      - portainer_password 
+    
 volumes:
   db:
     driver: local
@@ -98,6 +146,12 @@ volumes:
       type: none
       o: bind
       device: /home/skully/projects/inception/volumes/tmp_wordpress
+  portainer:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/skully/projects/inception/volumes/tmp_portainer
 
 networks:
   inception_network:
@@ -112,3 +166,7 @@ secrets:
     file: ../secrets/wordpress_root_password.txt
   wordpress_user_password:
     file: ../secrets/wordpress_user_password.txt
+  ftp_password:
+    file: ../secrets/ftp_password.txt
+  portainer_password:
+    file: ../secrets/portainer_password.txt
