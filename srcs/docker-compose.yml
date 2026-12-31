@@ -149,19 +149,19 @@ volumes:
     driver_opts:
       type: none
       o: bind
-      device: /home/skully/projects/inception/volumes/tmp_mariadb
+      device: /home/mdakni/data/mariadb
   wordpress:
     driver: local
     driver_opts:
       type: none
       o: bind
-      device: /home/skully/projects/inception/volumes/tmp_wordpress
+      device: /home/mdakni/data/wordpress
   portainer:
     driver: local
     driver_opts:
       type: none
       o: bind
-      device: /home/skully/projects/inception/volumes/tmp_portainer
+      device: /home/mdakni/data/portainer
 
 networks:
   inception_network:

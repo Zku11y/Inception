@@ -1,7 +1,8 @@
 COMPOSE  = docker compose -f srcs/docker-compose.yml
-DATA_DIR = /home/skully/projects/inception/volumes
-MARIADB_VOLUME= $(DATA_DIR)/tmp_mariadb
-WORDPRESS_VOLUME= $(DATA_DIR)/tmp_wordpress
+DATA_DIR = /home/mdakni/data
+MARIADB_VOLUME= $(DATA_DIR)/mariadb
+WORDPRESS_VOLUME= $(DATA_DIR)/wordpress
+PORTAINER_VOLUME= $(DATA_DIR)/portainer
 
 GREEN  = \033[1;32m
 YELLOW = \033[1;33m
@@ -13,20 +14,20 @@ INTRO  = ╔══════════════════════�
 ║               $(U_BLUE)Inception$(RESET)                ║\n\
 		 ║                                        ║\n\
 		 ║ $(YELLOW)Wordpress:$(RESET) $(GREEN)https://mdakni.42.fr$(RESET)        ║\n\
-		 ║ $(YELLOW)Adminer  :$(RESET) $(GREEN)http://mdakni.42.fr:8080$(RESET)    ║\n\
 		 ║ $(YELLOW)Portainer:$(RESET) $(GREEN)https://mdakni.42.fr:9443$(RESET)   ║\n\
-		 ║ $(YELLOW)Website  :$(RESET) $(GREEN)https://mdakni.42.fr:3901$(RESET)   ║\n\
+		 ║ $(YELLOW)Website  :$(RESET) $(GREEN)http://mdakni.42.fr:3901$(RESET)    ║\n\
+		 ║ $(YELLOW)Adminer  :$(RESET) $(GREEN)http://mdakni.42.fr:8080$(RESET)    ║\n\
 		 ║                                        ║\n\
 		 ╚════════════════════════════════════════╝\n
 
 all: up
 
-$(MARIADB_VOLUME) $(WORDPRESS_VOLUME):
+$(MARIADB_VOLUME) $(WORDPRESS_VOLUME) $(PORTAINER_VOLUME):
 	@printf "$(YELLOW)Making volume directories$(RESET)\n"
 	@mkdir -p $@
 
 
-up: $(MARIADB_VOLUME) $(WORDPRESS_VOLUME)
+up: $(MARIADB_VOLUME) $(WORDPRESS_VOLUME) $(PORTAINER_VOLUME)
 	@printf "$(BLUE)Running Docker Compose up$(RESET)\n"
 	@$(COMPOSE) up -d
 	@printf " $(INTRO)"	
@@ -61,7 +62,7 @@ clean:
 
 fclean: clean
 	@printf "$(RED)Cleaning named volumes$(RESET)\n"
-	@sudo rm -rf $(MARIADB_VOLUME) $(WORDPRESS_VOLUME)
+	@sudo rm -rf $(MARIADB_VOLUME) $(WORDPRESS_VOLUME) $(PORTAINER_VOLUME)
 
 re: fclean up
 
