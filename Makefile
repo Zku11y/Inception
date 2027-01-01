@@ -64,6 +64,6 @@ fclean: clean
 	@printf "$(RED)Cleaning named volumes$(RESET)\n"
 	@sudo rm -rf $(MARIADB_VOLUME) $(WORDPRESS_VOLUME) $(PORTAINER_VOLUME)
 
-re: fclean up
+re: clean up
 
 .PHONY: all up down stop start logs ps clean fclean re

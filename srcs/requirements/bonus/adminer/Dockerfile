@@ -1,7 +1,7 @@
 FROM debian:bookworm
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends php8.2-cli php8.2-mysql curl ca-certificates \
+    && apt-get install -y php8.2-cli php8.2-mysql curl ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /var/www/html

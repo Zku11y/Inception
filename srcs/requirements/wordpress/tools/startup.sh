@@ -14,7 +14,7 @@ if [ ! -f wp-config.php ]; then
         --dbhost=mariadb
     wp config set WP_REDIS_HOST redis --allow-root
     wp config set WP_REDIS_PORT 6379 --allow-root
-    wp config set WP_CACHE true --allow-root
+    wp config set WP_CACHE true --raw --allow-root
 fi
 
 if ! wp core is-installed --allow-root; then
@@ -35,7 +35,11 @@ fi
 
 
 if ! wp plugin is-installed redis-cache --allow-root; then
-    wp plugin install redis-cache --activate --allow-root
+    wp plugin install redis-cache --allow-root
+fi
+
+if ! wp plugin is-active redis-cache --allow-root; then
+    wp plugin activate redis-cache --allow-root
 fi
 
 wp redis enable --allow-root

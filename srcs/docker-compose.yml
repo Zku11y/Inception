@@ -112,7 +112,7 @@ services:
     networks:
       - inception_network
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     depends_on:
       mariadb:
         condition: service_healthy
@@ -125,7 +125,7 @@ services:
     networks:
       - inception_network
     ports:
-      - "9443:9443"
+      - "127.0.0.1:9443:9443"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - portainer:/data
