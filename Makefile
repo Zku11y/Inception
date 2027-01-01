@@ -27,6 +27,13 @@ $(MARIADB_VOLUME) $(WORDPRESS_VOLUME) $(PORTAINER_VOLUME):
 	@mkdir -p $@
 
 
+shell: 
+	@if [ -z "$(SERVICE)" ]; then \
+		echo "Use make shell SERVICE=service_name"; \ 
+		exit 1; \
+	fi
+	@$(COMPOSE) exec $(SERVICE) /bin/bash
+
 up: $(MARIADB_VOLUME) $(WORDPRESS_VOLUME) $(PORTAINER_VOLUME)
 	@printf "$(BLUE)Running Docker Compose up$(RESET)\n"
 	@$(COMPOSE) up -d
@@ -49,7 +56,7 @@ logs:
 	@printf "$(YELLOW)Displaying Docker Compose logs$(RESET)\n"
 	@$(COMPOSE) logs -f
 
-helper:
+help:
 	@printf " $(INTRO)"
 
 ps:
@@ -66,4 +73,4 @@ fclean: clean
 
 re: clean up
 
-.PHONY: all up down stop start logs ps clean fclean re
+.PHONY: all up down help shell stop start logs ps clean fclean re

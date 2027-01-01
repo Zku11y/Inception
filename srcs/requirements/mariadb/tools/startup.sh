@@ -9,7 +9,7 @@ chmod 700 /run/mysqld /var/lib/mysql
 if [ ! -f "/run/secrets/mariadb_user_password" ] || [ ! -s "/run/secrets/mariadb_user_password" ] ||
    [ ! -f "/run/secrets/mariadb_root_password" ] || [ ! -s "/run/secrets/mariadb_root_password" ]; then
     if [ ! -d "/var/lib/mysql/$MARIADB_DATABASE" ]; then
-        echo "Missing secrets with no database, please include all secret files\n"
+        echo "Missing secrets with no database, please include all secret files"
         exit 1;
     fi
 fi

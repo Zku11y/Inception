@@ -22,8 +22,6 @@ services:
       timeout: 3s
       retries: 10
       start_period: 10s
-    expose:
-      - 3306
 
   wordpress:
     depends_on:
@@ -52,8 +50,7 @@ services:
       timeout: 3s
       retries: 10
       start_period: 120s
-    expose:
-      - 9000
+
   nginx:
     depends_on:
       wordpress:
@@ -98,8 +95,8 @@ services:
     volumes:
       - wordpress:/var/www/html
     ports:
-      - "21:21"
-      - "61620-61630:61620-61630"
+      - "127.0.0.1:21:21"
+      - "127.0.0.1:61620-61630:61620-61630"
     env_file:
       - .env
     secrets:
