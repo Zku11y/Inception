@@ -29,10 +29,10 @@ $(MARIADB_VOLUME) $(WORDPRESS_VOLUME) $(PORTAINER_VOLUME):
 
 shell: 
 	@if [ -z "$(SERVICE)" ]; then \
-		echo "Use make shell SERVICE=service_name"; \ 
+		echo "Use make shell SERVICE=service_name"; \
 		exit 1; \
 	fi
-	@$(COMPOSE) exec $(SERVICE) /bin/bash
+	@$(COMPOSE) exec "$(SERVICE)" /bin/bash
 
 up: $(MARIADB_VOLUME) $(WORDPRESS_VOLUME) $(PORTAINER_VOLUME)
 	@printf "$(BLUE)Running Docker Compose up$(RESET)\n"
